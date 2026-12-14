@@ -8,11 +8,15 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#050705">
 
+  <!-- Runs before the body is parsed and before the stylesheets block it, so
+       the reveal styles are ready before the first paint. Not deferred on
+       purpose: deferring it would let the page paint, then hide parts of it. -->
+  <script src="main.js"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
-  <script src="main.js" defer></script>
 </head>
 <body>
 
@@ -41,13 +45,13 @@
   <main>
 
     <section class="section wrap" id="work" aria-labelledby="work-heading">
-      <h2 class="section__title" id="work-heading">Selected work</h2>
+      <h2 class="section__title" data-reveal id="work-heading">Selected work</h2>
 
       <ol class="work">
 
         <!-- Project 1 has no interface of its own, so its image slot holds a
              typed readout instead of a screenshot. -->
-        <li class="work__item work__item--lead">
+        <li class="work__item work__item--lead" data-reveal>
           <article class="card">
             <div class="card__text">
               <h3 class="card__name">AI visibility engine</h3>
@@ -83,7 +87,7 @@
           </article>
         </li>
 
-        <li class="work__item">
+        <li class="work__item" data-reveal>
           <article class="card">
             <div class="card__text">
               <h3 class="card__name">Greener By Default</h3>
@@ -114,7 +118,7 @@
           </article>
         </li>
 
-        <li class="work__item">
+        <li class="work__item" data-reveal>
           <article class="card">
             <div class="card__text">
               <h3 class="card__name">Food Policy Pathways job discovery and candidate matching</h3>
@@ -149,7 +153,7 @@
     </section>
 
     <section class="section wrap" id="about" aria-labelledby="about-heading">
-      <h2 class="section__title" id="about-heading">About</h2>
+      <h2 class="section__title" data-reveal id="about-heading">About</h2>
       <div class="about">
         <div class="about__prose">
           <p>Four years building for the web. I am a freelance developer in Lahore, and I work directly with the people who own the product.</p>
@@ -177,7 +181,7 @@
     </section>
 
     <section class="section wrap" id="stack" aria-labelledby="stack-heading">
-      <h2 class="section__title" id="stack-heading">Stack</h2>
+      <h2 class="section__title" data-reveal id="stack-heading">Stack</h2>
       <div class="stack">
         <div class="stack__group">
           <h3 class="stack__name label">Front end</h3>
@@ -230,7 +234,7 @@
     </section>
 
     <section class="section wrap" id="contact" aria-labelledby="contact-heading">
-      <h2 class="section__title" id="contact-heading">Contact</h2>
+      <h2 class="section__title" data-reveal id="contact-heading">Contact</h2>
       <p class="contact__lead">Tell me what you need built.</p>
       <p class="contact__email">
         <a href="mailto:abdullahfawad5969@gmail.com">abdullahfawad5969<wbr>@gmail.com</a>
