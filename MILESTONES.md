@@ -2,7 +2,7 @@
 
 A milestone is done only when its exit check passes. When it does, tick it and add the date, for example `- [x] **M0 Setup** (done 14 Dec 2026)`.
 
-- [ ] **M0 Setup**: repository, brief, records, file scaffold.
+- [x] **M0 Setup** (done 14 Dec 2026): repository, brief, records, file scaffold.
   *Exit: the repo is on GitHub and a fresh session can pick the project up from the files alone.*
 
 - [ ] **M1 Page and type system**: `index.html`, `styles.css`, `main.js`. Tokens, both typefaces, the type scale, the wordmark, the positioning line, section structure. Static, no motion yet.

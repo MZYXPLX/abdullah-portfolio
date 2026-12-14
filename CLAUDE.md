@@ -1,6 +1,6 @@
 # Brief
 
-Personal site for Abdullah, freelance full-stack web developer, four years' experience, working directly with the people who own the product.
+Personal site for Abdullah Fawad, freelance developer in Lahore, Pakistan, four years building for the web, working directly with the people who own the product. He builds AI-first systems end to end: database, API, automation and interface.
 
 **The site's one job:** a potential client lands, understands what Abdullah builds, sees evidence he can build it, and makes contact.
 
@@ -13,6 +13,12 @@ Founders and small teams hiring a developer. Not other developers, not recruiter
 ## Direction
 
 Type-led editorial, in the shape of a modern award-winning developer portfolio: a large wordmark, one plain positioning line, a work grid with real screenshots, named clients, availability, and contact reachable without scrolling far.
+
+The opening line, fixed by decision D6:
+
+> I build the systems a business runs on.
+>
+> AI-first, end to end, for founders and small teams who need one person to own the whole thing.
 
 The visual identity is Abdullah's own, carried over from the CRT-88 terminal project: phosphor green on near-black, amber as the single accent, hard edges, a 4px grid. The structure comes from the editorial archetype. The language is the terminal. It is not a repaint of someone else's site.
 
