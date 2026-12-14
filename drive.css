@@ -1,0 +1,611 @@
+/* ------------------------------------------------------------------
+   Dustline Drift's design system, applied to a portfolio you drive
+   through. Tokens, type roles and component shapes are carried over
+   from the game so the two feel like one hand made them.
+   ------------------------------------------------------------------ */
+
+:root {
+  --ink: #11131a;
+  --ink2: #1b1e28;
+  --ink3: #272b38;
+  --paper: #f3f0e6;
+  --hot: #ff5a1f;
+  --sun: #ffd23f;
+  --mute: #9ba1ae;
+  --line: rgba(255, 255, 255, .14);
+  --good: #46d98a;
+  --gold: #f2c230;
+
+  --disp: 'Saira Extra Condensed', 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --body: 'Barlow Semi Condensed', 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --pix: 'Silkscreen', 'Courier New', monospace;
+
+  --gl: max(16px, env(safe-area-inset-left, 0px));
+  --gr: max(16px, env(safe-area-inset-right, 0px));
+  --st: env(safe-area-inset-top, 0px);
+  --sb: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 16px;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+a { color: var(--hot); }
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.pix {
+  font-family: var(--pix);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ Stage */
+
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  background: var(--ink);
+}
+
+#world {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ Top bar
+
+   Always on screen: the name, and the two things a visitor must never
+   have to hunt for, the email and the way out to the plain page.
+   ------------------------------------------------------------------ */
+
+#bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--st);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px var(--gr) 10px var(--gl);
+  pointer-events: auto;
+  z-index: 3;   /* the name, the email and the way out stay above the plates */
+  background: linear-gradient(180deg, rgba(13, 15, 21, .92) 60%, rgba(13, 15, 21, 0));
+}
+
+#bar .mark {
+  font-family: var(--disp);
+  font-weight: 900;
+  font-size: 30px;
+  line-height: .9;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  transform: skewX(-9deg);
+  white-space: nowrap;
+}
+
+#bar .mark i {
+  font-style: normal;
+  color: var(--hot);
+}
+
+#bar .spacer { flex: 1; }
+
+.lnk {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  padding: 9px 13px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: rgba(27, 30, 40, .86);
+  color: var(--paper);
+  text-decoration: none;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.lnk.go {
+  background: var(--hot);
+  border-color: var(--hot);
+  color: #16110c;
+}
+
+.lnk:active { transform: translateY(1px); }
+
+/* ------------------------------------------------------------------ HUD */
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hbox {
+  position: absolute;
+  background: rgba(13, 15, 21, .72);
+  border-radius: 4px;
+  padding: 6px 10px 7px;
+}
+
+#h-speed {
+  right: var(--gr);
+  bottom: calc(var(--sb) + 16px);
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+#h-speed .v {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: .9;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 2.6ch;
+}
+
+#h-speed .u {
+  color: var(--mute);
+  line-height: 1.6;
+}
+
+/* The signpost: how far to each part of the portfolio, so nobody is
+   ever lost. It is the site map, wearing rally clothes. */
+#h-sign {
+  left: var(--gl);
+  bottom: calc(var(--sb) + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 188px;
+}
+
+#h-sign .row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+#h-sign .row.near { color: var(--sun); }
+#h-sign .row.done { color: var(--mute); }
+
+#h-sign .row .nm {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#h-sign .row .d {
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+#h-sign .row.near .d { color: var(--sun); }
+
+#h-sign .seen {
+  margin-top: 4px;
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+}
+
+#h-sign .seen b { color: var(--paper); }
+
+/* The prompt that appears when the car is standing on a pad. */
+#h-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--sb) + 112px);
+  transform: translateX(-50%);
+  pointer-events: auto;
+  background: var(--paper);
+  color: #15171c;
+  border-radius: 3px;
+  padding: 7px 16px 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--disp);
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .35);
+}
+
+/* A display value of its own beats the browser rule for [hidden], so
+   the attribute needs saying again here. */
+#h-prompt[hidden] { display: none; }
+
+#h-prompt kbd {
+  font-family: var(--pix);
+  font-size: 10px;
+  background: #15171c;
+  color: var(--paper);
+  padding: 5px 7px;
+  border-radius: 3px;
+}
+
+/* First-run hint. Shown once, then never again in this session. */
+#h-hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+
+#h-hint h2 {
+  font-family: var(--disp);
+  font-weight: 900;
+  font-size: clamp(40px, 11vw, 86px);
+  line-height: .86;
+  margin: 0;
+  text-transform: uppercase;
+  text-shadow: 0 5px 0 rgba(0, 0, 0, .4);
+}
+
+#h-hint .keys {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+#h-hint kbd {
+  font-family: var(--pix);
+  font-size: 11px;
+  background: var(--paper);
+  color: #15171c;
+  padding: 7px 9px;
+  border-radius: 3px;
+}
+
+#h-hint p {
+  margin: 10px 0 0;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+/* ------------------------------------------------------------------ Touch */
+
+#touch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tb {
+  position: absolute;
+  pointer-events: auto;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: rgba(13, 15, 21, .42);
+  border: 2px solid rgba(255, 255, 255, .4);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+
+.tb svg { width: 34px; height: 34px; opacity: .9; }
+.tb.on { background: rgba(255, 90, 31, .6); border-color: #fff; }
+.tb span { font-family: var(--pix); font-size: 10px; text-transform: uppercase; }
+
+#t-left  { left: calc(var(--gl) + 2px);   bottom: calc(var(--sb) + 92px); }
+#t-right { left: calc(var(--gl) + 100px); bottom: calc(var(--sb) + 92px); }
+#t-gas   { right: calc(var(--gr) + 2px);  bottom: calc(var(--sb) + 92px); }
+#t-brake { right: calc(var(--gr) + 100px); bottom: calc(var(--sb) + 92px); }
+#t-hb    { right: calc(var(--gr) + 108px); bottom: calc(var(--sb) + 190px); width: 70px; height: 70px; }
+
+/* ------------------------------------------------------------------ Panels
+
+   The portfolio itself. A rally plate: paper board, rivets in the
+   corners, a flag band across the top.
+   ------------------------------------------------------------------ */
+
+#sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  background: rgba(13, 15, 21, .95);
+  /* Clears the top bar, so the email is never covered by a plate. */
+  padding-top: calc(var(--st) + 62px);
+}
+
+#sheet[hidden] { display: none; }
+
+#sheet .scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px var(--gr) calc(24px + var(--sb)) var(--gl);
+}
+
+#sheet .wrap {
+  max-width: 940px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plate {
+  position: relative;
+  background: var(--paper);
+  color: #15171c;
+  border-radius: 3px;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 10px 10px, rgba(0, 0, 0, .28) 0 2px, transparent 2.6px),
+    radial-gradient(circle at calc(100% - 10px) 10px, rgba(0, 0, 0, .28) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 10px calc(100% - 10px), rgba(0, 0, 0, .28) 0 2px, transparent 2.6px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), rgba(0, 0, 0, .28) 0 2px, transparent 2.6px);
+}
+
+.band { height: 10px; display: flex; }
+.band i { flex: 1; }
+
+.plate .in { padding: 14px 22px 18px; }
+
+.plate .no {
+  font-family: var(--pix);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #6a6f78;
+}
+
+.plate h2 {
+  font-family: var(--disp);
+  font-weight: 900;
+  font-size: clamp(38px, 8vw, 62px);
+  line-height: .9;
+  margin: 4px 0 0;
+  text-transform: uppercase;
+}
+
+.plate .client {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 6px 0 0;
+  color: #44474e;
+}
+
+.plate .lede {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.45;
+  margin: 12px 0 0;
+  max-width: 54ch;
+}
+
+.panel {
+  background: rgba(27, 30, 40, .9);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 14px 18px 16px;
+}
+
+.panel h3 {
+  font-family: var(--pix);
+  font-size: 10px;
+  color: var(--mute);
+  margin: 0 0 8px;
+  font-weight: 400;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.panel p { margin: 0; font-weight: 500; line-height: 1.5; }
+.panel p + p { margin-top: 10px; }
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The outcome, set like a stage result. The number is the hero. */
+.result { padding: 14px 18px 16px; }
+
+.result .big {
+  font-family: var(--disp);
+  font-weight: 900;
+  font-size: clamp(46px, 12vw, 84px);
+  line-height: .85;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+  color: var(--sun);
+}
+
+.result .sub {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--mute);
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+.chip {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1;
+  padding: 5px 10px 6px;
+  border-radius: 2px;
+  background: #15171c;
+  color: var(--paper);
+  text-transform: uppercase;
+}
+
+.plate .chip { background: #15171c; }
+.chip.hot { background: var(--hot); color: #16110c; }
+.chip.sun { background: var(--sun); color: #2a2106; }
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.stack-grid ul { margin: 0; padding: 0; list-style: none; }
+.stack-grid li { padding: 3px 0; font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+.email {
+  font-family: var(--disp);
+  font-weight: 900;
+  font-size: clamp(28px, 7vw, 56px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  color: var(--sun);
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* Anything the owner has not supplied yet. Must be gone before launch. */
+.ph {
+  font-family: var(--pix);
+  font-size: 11px;
+  color: var(--hot);
+  background: rgba(255, 90, 31, .1);
+  padding: 2px 5px;
+  border-radius: 2px;
+  overflow-wrap: anywhere;
+}
+
+.plate .ph { background: rgba(255, 90, 31, .16); }
+
+.sheet-close {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  align-self: flex-end;
+  margin-bottom: -4px;
+}
+
+/* ------------------------------------------------------------------ Small screens */
+
+@media (max-width: 480px) {
+  #bar .mark { font-size: 24px; }
+  .lnk { font-size: 16px; padding: 8px 10px; }
+  #h-speed .v { font-size: 32px; }
+  #h-sign { min-width: 150px; }
+  #h-sign .row .nm { font-size: 17px; }
+  #h-prompt { font-size: 21px; bottom: calc(var(--sb) + 196px); }
+}
+
+@media (max-height: 480px) {
+  #h-prompt { bottom: calc(var(--sb) + 96px); }
+  .tb { width: 72px; height: 72px; }
+  #t-right { left: calc(var(--gl) + 84px); }
+  #t-brake { right: calc(var(--gr) + 84px); }
+  #t-hb { right: calc(var(--gr) + 90px); bottom: calc(var(--sb) + 168px); width: 62px; height: 62px; }
+}
+
+/* With thumbs on the screen the bottom corners belong to the pads, so
+   the readouts move out of their way. */
+@media (pointer: coarse) {
+  #h-sign {
+    top: calc(var(--st) + 62px);
+    bottom: auto;
+  }
+
+  #h-speed { bottom: calc(var(--sb) + 196px); }
+}
+
+/* Reduced motion does not stop a car the visitor is driving, but it does
+   stop everything the page animates on its own. */
+@media (prefers-reduced-motion: reduce) {
+  #h-hint { transition: none; }
+  .lnk:active { transform: none; }
+}
