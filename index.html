@@ -2,274 +2,273 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Abdullah Fawad, freelance developer in Lahore</title>
-  <meta name="description" content="Abdullah Fawad builds AI-first systems end to end: database, API, automation and interface, for founders and small teams.">
+  <meta name="description" content="Drive through the work. Abdullah Fawad builds AI-first systems end to end: database, API, automation and interface, for founders and small teams.">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#050705">
+  <meta name="theme-color" content="#11131a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-  <!-- Social card. Two jobs before launch, both on the checklist in
-       MILESTONES.md: make og:image absolute, because Facebook, LinkedIn,
-       Slack and the rest do not resolve relative paths, and regenerate
-       the image at 1200 by 630 from tools/og-card.html. -->
+  <!-- Social card. Before launch: make og:image absolute and regenerate it
+       at 1200 by 630 from tools/og-card.html. -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Abdullah Fawad, freelance developer">
-  <meta property="og:description" content="I build the systems a business runs on. AI-first, end to end, for founders and small teams who need one person to own the whole thing.">
+  <meta property="og:description" content="I build the systems a business runs on. Drive through the work.">
   <meta property="og:image" content="assets/og.jpg">
   <meta property="og:image:width" content="800">
   <meta property="og:image:height" content="420">
   <meta property="og:image:alt" content="Abdullah Fawad, and the line: I build the systems a business runs on.">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Runs before the body is parsed and before the stylesheets block it, so
-       the reveal styles are ready before the first paint. Not deferred on
-       purpose: deferring it would let the page paint, then hide parts of it. -->
-  <script src="main.js"></script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;family=Saira+Extra+Condensed:wght@600;800;900&amp;family=Silkscreen&amp;display=swap">
+  <link rel="stylesheet" href="drive.css">
 </head>
 <body>
 
-  <header class="hero wrap">
-    <p class="hero__availability label">Available for new work. Lahore, Pakistan (UTC+5)</p>
+<div id="stage">
+  <canvas id="world"></canvas>
 
-    <div class="hero__main">
-      <!-- Capitals come from CSS, so screen readers get the name as a name. -->
-      <h1 class="wordmark">
-        <span>Abdullah</span>
-        <span>Fawad</span>
-      </h1>
+  <div id="ui">
 
-      <!-- Opening line: fixed by decision D6. Do not reword. -->
-      <div class="opening">
-        <p class="opening__claim">I build the systems a business runs on.</p>
-        <p class="opening__detail">AI-first, end to end, for founders and small teams who need one person to own the whole thing.</p>
+    <div id="bar">
+      <p class="mark">Abdullah <i>Fawad</i></p>
+      <span class="spacer"></span>
+      <a class="lnk go" href="mailto:abdullahfawad5969@gmail.com">Hire me</a>
+      <a class="lnk" href="plain.html">Read it instead</a>
+    </div>
+
+    <div id="hud">
+      <div class="hbox" id="h-sign" aria-hidden="true">
+        <div class="pix">Signpost</div>
+        <div id="sign-rows"></div>
+        <div class="seen pix">Seen <b><span id="sign-seen">0</span>/6</b></div>
+      </div>
+
+      <div class="hbox" id="h-speed" aria-hidden="true">
+        <div class="v num" id="speed-v">0</div>
+        <div class="u pix">km/h</div>
+      </div>
+
+      <button id="h-prompt" hidden>
+        <kbd id="prompt-key">E</kbd>
+        <span id="prompt-label">Open</span>
+      </button>
+
+      <div id="h-hint">
+        <h2>Drive through<br>the work</h2>
+        <div class="keys">
+          <kbd>W A S D</kbd>
+          <kbd>Space to slide</kbd>
+        </div>
+        <p>Six stops. Pull up on any one of them.</p>
       </div>
     </div>
 
-    <p class="hero__email">
-      <a href="mailto:abdullahfawad5969@gmail.com">abdullahfawad5969<wbr>@gmail.com</a>
-    </p>
-  </header>
-
-  <main>
-
-    <section class="section wrap" id="work" aria-labelledby="work-heading">
-      <h2 class="section__title" data-reveal id="work-heading">Selected work</h2>
-
-      <ol class="work">
-
-        <!-- Project 1 has no interface of its own, so its image slot holds a
-             typed readout instead of a screenshot. -->
-        <li class="work__item work__item--lead" data-reveal>
-          <article class="card">
-            <div class="card__text">
-              <h3 class="card__name">AI visibility engine</h3>
-              <p class="card__client label">Vivid Ads, Australia. Signage and printing.</p>
-              <p class="card__summary">It asks ChatGPT, Gemini and Perplexity the questions buyers ask, and measures how often each one recommends the company over its competitors.</p>
-              <dl class="facts">
-                <div>
-                  <dt class="label">What I built</dt>
-                  <dd>All of it, as the only developer: the build plan, the database and job queue, the adapters for all three AI services, answer extraction with rules that can overrule the model, a REST API, an MCP server with 13 tools, and 145 automated tests.</dd>
-                </div>
-                <div>
-                  <dt class="label">Outcome</dt>
-                  <dd>The client reports almost USD 28,000 in revenue generated by the engine since launch.</dd>
-                </div>
-                <div>
-                  <dt class="label">Tech</dt>
-                  <dd class="facts__tech">TypeScript, Node.js, Fastify, zod, Drizzle ORM, PostgreSQL, Model Context Protocol SDK, Docker Compose</dd>
-                </div>
-              </dl>
-              <p class="card__access label">Private: the client owns the code.</p>
-            </div>
-
-            <div class="card__media readout">
-              <p class="readout__intro label">An API, not a screen. Each scan measures:</p>
-              <ul class="readout__list">
-                <li>Mention rate</li>
-                <li>Position</li>
-                <li>Share of voice</li>
-                <li>Citations</li>
-                <li>Sentiment</li>
-              </ul>
-            </div>
-          </article>
-        </li>
-
-        <li class="work__item" data-reveal>
-          <article class="card">
-            <div class="card__text">
-              <h3 class="card__name">Greener By Default</h3>
-              <p class="card__client label">Open Paws, US nonprofit.</p>
-              <p class="card__summary">Restaurants upload their menus and meal plans, the app extracts every dish automatically, and an AI strategy then plans a gradual shift of the menu toward vegetarian and vegan options.</p>
-              <dl class="facts">
-                <div>
-                  <dt class="label">What I built</dt>
-                  <dd>The full application, including the pipeline of code and AI that extracts the dishes, and the AI strategy feature. <span class="placeholder">[TO FILL: which parts: frontend, backend, database, deployment]</span></dd>
-                </div>
-                <div>
-                  <dt class="label">Outcome</dt>
-                  <dd>Dish extraction reaches 98% accuracy, even on very large menus.</dd>
-                </div>
-                <div>
-                  <dt class="label">Tech</dt>
-                  <dd class="facts__tech"><span class="placeholder">[TO FILL: tech used]</span></dd>
-                </div>
-              </dl>
-              <p class="card__access label"><span class="placeholder">[TO FILL: whether it is live and can be linked]</span></p>
-            </div>
-
-            <!-- Empty image slot. M3 replaces the paragraph with
-                 <img src="assets/work/project-2.png" alt="..."> -->
-            <div class="card__media card__media--empty">
-              <p class="label"><span class="placeholder">[TO FILL: screenshot of Greener By Default]</span></p>
-            </div>
-          </article>
-        </li>
-
-        <li class="work__item" data-reveal>
-          <article class="card">
-            <div class="card__text">
-              <h3 class="card__name">Food Policy Pathways job discovery and candidate matching</h3>
-              <p class="card__client label">Open Paws, US nonprofit.</p>
-              <p class="card__summary">It finds US government food policy jobs, scores how relevant each one is, matches suitable candidates to them, and removes listings once they close.</p>
-              <dl class="facts">
-                <div>
-                  <dt class="label">What I built</dt>
-                  <dd>I took it over at about 20% complete and finished it to production: four scheduled workflows that discover jobs, match candidates, remove closed listings and run a research agent, where a researcher, writer, verifier and fixer work in a loop.</dd>
-                </div>
-                <div>
-                  <dt class="label">Outcome</dt>
-                  <dd>It runs in production on its own schedule, with no manual job searching or matching. <span class="placeholder">[TO FILL: what the client said about its effect]</span></dd>
-                </div>
-                <div>
-                  <dt class="label">Tech</dt>
-                  <dd class="facts__tech">n8n, OpenRouter (including Gemini 2.5 Flash Lite), Serper, Jina AI, Airtable, Google Sheets</dd>
-                </div>
-              </dl>
-              <p class="card__access label">Private: an internal system.</p>
-            </div>
-
-            <!-- Empty image slot. M3 replaces the paragraph with
-                 <img src="assets/work/project-3.png" alt="..."> -->
-            <div class="card__media card__media--empty">
-              <p class="label"><span class="placeholder">[TO FILL: screenshot of Food Policy Pathways]</span></p>
-            </div>
-          </article>
-        </li>
-
-      </ol>
-    </section>
-
-    <section class="section wrap" id="about" aria-labelledby="about-heading">
-      <h2 class="section__title" data-reveal id="about-heading">About</h2>
-      <div class="about">
-        <div class="about__prose">
-          <p>Four years building for the web. I am a freelance developer in Lahore, and I work directly with the people who own the product.</p>
-          <p>I build AI-first systems end to end: the database, the API, the automation and the interface. All client work so far has been remote, for US and Australian clients.</p>
-        </div>
-        <dl class="facts about__facts">
-          <div>
-            <dt class="label">How we would work</dt>
-            <dd><span class="placeholder">[TO FILL: how you work with a client]</span></dd>
-          </div>
-          <div>
-            <dt class="label">Remote or on site</dt>
-            <dd><span class="placeholder">[TO FILL: remote only, or will travel]</span></dd>
-          </div>
-          <div>
-            <dt class="label">Projects at once</dt>
-            <dd><span class="placeholder">[TO FILL: how many]</span></dd>
-          </div>
-          <div>
-            <dt class="label">What I do not take on</dt>
-            <dd><span class="placeholder">[TO FILL: work you turn down]</span></dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section wrap" id="stack" aria-labelledby="stack-heading">
-      <h2 class="section__title" data-reveal id="stack-heading">Stack</h2>
-      <div class="stack">
-        <div class="stack__group">
-          <h3 class="stack__name label">Front end</h3>
-          <ul>
-            <li>React</li>
-            <li>Next.js (including server-side rendering)</li>
-            <li>TypeScript</li>
-            <li>JavaScript</li>
-            <li>HTML and CSS</li>
-            <li>Tailwind</li>
-          </ul>
-        </div>
-        <div class="stack__group">
-          <h3 class="stack__name label">Back end</h3>
-          <ul>
-            <li>Node.js (Express, Fastify, NestJS)</li>
-            <li>Python (Django, FastAPI, Flask)</li>
-            <li>PostgreSQL</li>
-            <li>Prisma</li>
-            <li>Drizzle</li>
-            <li>MongoDB</li>
-            <li>REST and GraphQL</li>
-            <li><span class="placeholder">[TO FILL: WebSockets, if used]</span></li>
-          </ul>
-        </div>
-        <div class="stack__group">
-          <h3 class="stack__name label">AI and automation</h3>
-          <ul>
-            <li>Claude, OpenAI and Gemini APIs</li>
-            <li>Open-weight models (DeepSeek, Qwen, Kimi)</li>
-            <li>Agents</li>
-            <li>MCP servers</li>
-            <li>n8n</li>
-            <li>Claude Code</li>
-          </ul>
-        </div>
-        <div class="stack__group">
-          <h3 class="stack__name label">Tools and infrastructure</h3>
-          <ul>
-            <li>Git</li>
-            <li>Docker</li>
-            <li>GitHub Actions</li>
-            <li>Vercel</li>
-            <li>Netlify</li>
-            <li>AWS (S3 only so far)</li>
-            <li><span class="placeholder">[TO FILL: Playwright, if used]</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section wrap" id="contact" aria-labelledby="contact-heading">
-      <h2 class="section__title" data-reveal id="contact-heading">Contact</h2>
-      <p class="contact__lead">Tell me what you need built.</p>
-      <p class="contact__email">
-        <a href="mailto:abdullahfawad5969@gmail.com">abdullahfawad5969<wbr>@gmail.com</a>
-      </p>
-      <p class="contact__reply label"><span class="placeholder">[TO FILL: how fast you reply]</span></p>
-      <ul class="contact__links">
-        <li><a href="https://github.com/MZYXPLX">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/abdullah-fawad-dev">LinkedIn</a></li>
-        <li><a href="https://www.upwork.com/freelancers/~015bd19901c4cc6cde">Upwork</a></li>
-      </ul>
-    </section>
-
-  </main>
-
-  <footer class="wrap">
-    <div class="footer label">
-      <p>&copy; 2026 Abdullah Fawad</p>
-      <p><a href="privacy.html">Privacy policy</a></p>
-      <p><a href="terms.html">Terms and conditions</a></p>
+    <div id="touch" hidden>
+      <button class="tb" id="t-left" aria-label="Steer left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 5 8 12l7 7"/></svg></button>
+      <button class="tb" id="t-right" aria-label="Steer right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="tb" id="t-brake" aria-label="Brake and reverse"><span>Brake</span></button>
+      <button class="tb" id="t-gas" aria-label="Accelerate"><span>Go</span></button>
+      <button class="tb" id="t-hb" aria-label="Handbrake"><span>Slide</span></button>
     </div>
-  </footer>
 
+    <!-- Where a stop is shown once it is opened. -->
+    <div id="sheet" hidden>
+      <div class="scroll">
+        <div class="wrap">
+          <button class="lnk sheet-close" id="sheet-close">Back to the map</button>
+          <div id="sheet-body"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Every word of the portfolio, in the page from the first byte.
+
+     drive.js copies a section out of here when the car pulls up on a pad.
+     Being in the markup means a search engine reads the whole thing, and
+     the noscript rule below unhides it if scripts never run.
+
+     It is hidden, so it is NOT in the accessibility tree: a screen reader
+     gets the content from plain.html, which the "Read it instead" link in
+     the bar reaches. That link is the second stop in the tab order, after
+     the email. -->
+<div id="content" hidden>
+
+  <article data-stop="start">
+    <div class="plate">
+      <div class="band"><i style="background:#ff5a1f"></i><i style="background:#ffd23f"></i><i style="background:#f3f0e6"></i></div>
+      <div class="in">
+        <p class="no">Start line</p>
+        <h2>I build the systems a business runs on</h2>
+        <p class="lede">AI-first, end to end, for founders and small teams who need one person to own the whole thing.</p>
+        <div class="chips">
+          <span class="chip hot">Available now</span>
+          <span class="chip">Lahore, UTC+5</span>
+          <span class="chip">Four years building for the web</span>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>How to get around</h3>
+      <p>Steer with the arrow keys or W A S D. Space is the handbrake, which is how you get the back end out. Pull up on any lit pad and the plate opens.</p>
+      <p>If you would rather not drive, <a href="plain.html">read the same thing as a page</a>.</p>
+    </div>
+  </article>
+
+  <article data-stop="site1">
+    <div class="plate">
+      <div class="band"><i style="background:#00843d"></i><i style="background:#f3f0e6"></i><i style="background:#00843d"></i></div>
+      <div class="in">
+        <p class="no">Site 01, Australia</p>
+        <h2>AI visibility engine</h2>
+        <p class="client">Vivid Ads. Signage and printing.</p>
+        <p class="lede">It asks ChatGPT, Gemini and Perplexity the questions buyers ask, and measures how often each one recommends the company over its competitors.</p>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="panel">
+        <h3>What I built</h3>
+        <p>All of it, as the only developer: the build plan, the database and job queue, adapters for all three AI services, answer extraction with rules that can overrule the model, the metrics, a spending cap per scan, a REST API, an MCP server with 13 tools, and 145 automated tests.</p>
+        <div class="chips">
+          <span class="chip">TypeScript</span><span class="chip">Node</span><span class="chip">Fastify</span>
+          <span class="chip">Drizzle</span><span class="chip">PostgreSQL</span><span class="chip">MCP</span><span class="chip">Docker</span>
+        </div>
+      </div>
+      <div class="panel result">
+        <h3>Outcome</h3>
+        <p class="no pix">The client reports</p>
+        <p class="big">$28k</p>
+        <p class="sub">in revenue generated by the engine since launch. Private: the client owns the code.</p>
+      </div>
+    </div>
+  </article>
+
+  <article data-stop="site2">
+    <div class="plate">
+      <div class="band"><i style="background:#3c3b6e"></i><i style="background:#f3f0e6"></i><i style="background:#b22234"></i></div>
+      <div class="in">
+        <p class="no">Site 02, United States</p>
+        <h2>Greener By Default</h2>
+        <p class="client">Open Paws. Nonprofit.</p>
+        <p class="lede">Restaurants upload their menus and meal plans, the app extracts every dish automatically, and an AI strategy plans a gradual shift of the menu towards vegetarian and vegan options.</p>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="panel">
+        <h3>What I built</h3>
+        <p>The full application, including the pipeline of code and AI that extracts the dishes, and the AI strategy feature. <span class="ph">[TO FILL: which parts: frontend, backend, database, deployment]</span></p>
+        <div class="chips"><span class="ph">[TO FILL: tech used]</span></div>
+        <p style="margin-top:12px"><span class="ph">[TO FILL: whether it is live and can be linked]</span></p>
+      </div>
+      <div class="panel result">
+        <h3>Outcome</h3>
+        <p class="no pix">Dish extraction</p>
+        <p class="big">98%</p>
+        <p class="sub">accurate, even on very large menus.</p>
+      </div>
+    </div>
+  </article>
+
+  <article data-stop="site3">
+    <div class="plate">
+      <div class="band"><i style="background:#3c3b6e"></i><i style="background:#f3f0e6"></i><i style="background:#b22234"></i></div>
+      <div class="in">
+        <p class="no">Site 03, United States</p>
+        <h2>Food Policy Pathways</h2>
+        <p class="client">Open Paws. Nonprofit. Job discovery and candidate matching.</p>
+        <p class="lede">It finds US government food policy jobs, scores how relevant each one is, matches suitable candidates to them, and removes listings once they close.</p>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="panel">
+        <h3>What I built</h3>
+        <p>I took it over at about 20% complete and finished it to production. Four scheduled workflows: jobs discovery every 8 hours, candidate matching every 4, removal of closed listings, and a multi-agent research loop where a researcher, writer, verifier and fixer hand work to each other.</p>
+        <div class="chips">
+          <span class="chip">n8n</span><span class="chip">OpenRouter</span><span class="chip">Serper</span>
+          <span class="chip">Jina AI</span><span class="chip">Airtable</span>
+        </div>
+      </div>
+      <div class="panel result">
+        <h3>Outcome</h3>
+        <p class="no pix">Runs unattended</p>
+        <p class="big">24/7</p>
+        <p class="sub">in production, on its own schedule, with no manual job searching or matching. <span class="ph">[TO FILL: what the client said about its effect]</span></p>
+      </div>
+    </div>
+  </article>
+
+  <article data-stop="depot">
+    <div class="plate">
+      <div class="band"><i style="background:#01411c"></i><i style="background:#f3f0e6"></i><i style="background:#01411c"></i></div>
+      <div class="in">
+        <p class="no">The depot</p>
+        <h2>About, and what I work with</h2>
+        <p class="lede">Four years building for the web. A freelance developer in Lahore, working directly with the people who own the product. All client work so far has been remote, for clients in the US and Australia.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>How I work</h3>
+      <p><span class="ph">[TO FILL: how you work with a client]</span></p>
+      <p><span class="ph">[TO FILL: remote only, or will travel]</span> &middot; <span class="ph">[TO FILL: how many projects at once]</span> &middot; <span class="ph">[TO FILL: work you turn down]</span></p>
+    </div>
+    <div class="panel">
+      <h3>Stack</h3>
+      <div class="stack-grid">
+        <div>
+          <p class="pix" style="color:var(--mute)">Front end</p>
+          <ul><li>React</li><li>Next.js</li><li>TypeScript</li><li>Tailwind</li></ul>
+        </div>
+        <div>
+          <p class="pix" style="color:var(--mute)">Back end</p>
+          <ul><li>Node: Express, Fastify, NestJS</li><li>Python: Django, FastAPI, Flask</li><li>PostgreSQL, Prisma, Drizzle</li><li>MongoDB, REST, GraphQL</li><li><span class="ph">[TO FILL: WebSockets, if used]</span></li></ul>
+        </div>
+        <div>
+          <p class="pix" style="color:var(--mute)">AI and automation</p>
+          <ul><li>Claude, OpenAI, Gemini</li><li>Open-weight models</li><li>Agents and MCP servers</li><li>n8n, Claude Code</li></ul>
+        </div>
+        <div>
+          <p class="pix" style="color:var(--mute)">Tools</p>
+          <ul><li>Git, Docker</li><li>GitHub Actions</li><li>Vercel, Netlify</li><li>AWS, S3 so far</li><li><span class="ph">[TO FILL: Playwright, if used]</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article data-stop="control">
+    <div class="plate">
+      <div class="band"><i style="background:#ff5a1f"></i><i style="background:#ffd23f"></i><i style="background:#ff5a1f"></i></div>
+      <div class="in">
+        <p class="no">Rally control</p>
+        <h2>Tell me what you need built</h2>
+        <a class="email" href="mailto:abdullahfawad5969@gmail.com">abdullahfawad5969<wbr>@gmail.com</a>
+        <p class="client" style="margin-top:10px"><span class="ph">[TO FILL: how fast you reply]</span></p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Elsewhere</h3>
+      <div class="links">
+        <a class="lnk" href="https://github.com/MZYXPLX">GitHub</a>
+        <a class="lnk" href="https://www.linkedin.com/in/abdullah-fawad-dev">LinkedIn</a>
+        <a class="lnk" href="https://www.upwork.com/freelancers/~015bd19901c4cc6cde">Upwork</a>
+      </div>
+      <p style="margin-top:14px"><a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms and conditions</a> &middot; &copy; 2026 Abdullah Fawad</p>
+    </div>
+  </article>
+
+</div>
+
+<noscript>
+  <style>#stage{display:none}#content{display:block!important;max-width:940px;margin:0 auto;padding:24px}body{overflow:auto}</style>
+</noscript>
+
+<script src="drive.js"></script>
 </body>
 </html>

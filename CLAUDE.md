@@ -12,7 +12,9 @@ Founders and small teams hiring a developer. Not other developers, not recruiter
 
 ## Direction
 
-Type-led editorial, in the shape of a modern award-winning developer portfolio: a large wordmark, one plain positioning line, a work grid with real screenshots, named clients, availability, and contact reachable without scrolling far.
+The front door is a drivable top-down rally map. The visitor spawns in a car and drives to six stops; each one opens a part of the portfolio on a rally plate. See D11.
+
+The design language is carried over from Abdullah's own game, Dustline Drift: Saira Extra Condensed at 900 for display, Barlow Semi Condensed for reading, Silkscreen for small labels; ink #11131a against paper #f3f0e6, with hot #ff5a1f and sun #ffd23f carrying everything that matters; rally plates with rivets and flag bands; radius 2 to 4px, never round; tabular numerals, and numbers set large.
 
 The opening line, fixed by decision D6:
 
@@ -20,7 +22,7 @@ The opening line, fixed by decision D6:
 >
 > AI-first, end to end, for founders and small teams who need one person to own the whole thing.
 
-The visual identity is Abdullah's own, carried over from the CRT-88 terminal project: phosphor green on near-black, amber as the single accent, hard edges, a 4px grid. The structure comes from the editorial archetype. The language is the terminal. It is not a repaint of someone else's site.
+`plain.html` holds the same content as an ordinary page, linked from the map's top bar. The email is in that bar at all times. The map is never the only way to the work.
 
 ## Writing rules
 

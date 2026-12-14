@@ -8,7 +8,7 @@ This site lives in its own repository, not alongside the CRT-88 terminal site.
 
 *Why:* the owner asked for a new repo. The two sites are different products with different jobs.
 
-## D2 Visual direction: type-led editorial in the terminal identity — confirmed, 14 Dec 2026
+## D2 Visual direction: type-led editorial in the terminal identity — superseded by D11, 15 Dec 2026
 
 Structure follows the modern editorial developer portfolio: large wordmark, one positioning line, work grid with screenshots, named clients, availability, contact. The palette and type language come from the CRT-88 terminal identity.
 
@@ -63,3 +63,23 @@ The site carries no analytics, no advertising and no tracking pixel, and sets no
 `privacy.html` and `terms.html` are drafted by the PM, not by a lawyer.
 
 *Why:* a site that invites enquiries needs both, and no page at all is worse than a plain honest one. Abdullah is responsible for what is published under his name and should read both before launch. Two placeholders remain by design: the host, and the governing law.
+
+## D11 The site is a drivable map — confirmed, 15 Dec 2026
+
+The front door is a top-down rally map. The visitor spawns in a car and drives to six stops, each of which opens a part of the portfolio. The design language is carried over from the owner's own game, Dustline Drift, not from an awwwards winner.
+
+*Why:* the owner rejected the editorial direction outright, and then showed me the game he had already built. It is the strongest piece of design he owns, it is unmistakably his, and no other developer's portfolio looks like it. The earlier direction was a stranger's layout in a palette the owner had just retired.
+
+*Replaces:* D2, which chose a type-led editorial structure in CRT-88 colours. D2 is dead.
+
+## D12 A plain page sits behind the map — default, 15 Dec 2026
+
+`plain.html` holds the same content as an ordinary page. The map links to it from the top bar as "Read it instead", and the email is in that bar at all times.
+
+*Why:* the site's job is enquiries, and some visitors will not drive: a founder with four tabs open, anyone on a slow machine, anyone using a screen reader, anyone who finds games irritating. The map must not be the only way to reach the work. The map's hidden content is not in the accessibility tree, so the plain page is also the accessible route, not just a courtesy.
+
+## D13 Pull up to open, or press E — default, 15 Dec 2026
+
+A stop opens on its own once the car is slow and on the pad for about half a second. Pressing E or tapping the chip does it at once.
+
+*Why:* nobody reads instructions. Stopping on a thing and having it open is the one interaction that needs no teaching.
