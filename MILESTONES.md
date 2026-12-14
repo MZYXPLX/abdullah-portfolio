@@ -19,10 +19,13 @@ A milestone is done only when its exit check passes. When it does, tick it and a
 
 ## Before launch
 
+The drafted legal pages are the PM's words, not a lawyer's. Abdullah is responsible for what is published under his name and should read both before launch.
+
 - [ ] Custom domain connected
-- [ ] Favicon added
-- [ ] No "made with AI" or template credit anywhere
-- [ ] Privacy policy page
-- [ ] Terms and conditions page
+- [ ] Open Graph image regenerated at 1200 by 630 from `tools/og-card.html`, and `og:image` made an absolute URL
+- [x] Favicon added (`favicon.svg`, a phosphor prompt mark)
+- [x] No "made with AI" or template credit anywhere
+- [x] Privacy policy page drafted (`privacy.html`, one placeholder: the host)
+- [x] Terms and conditions page drafted (`terms.html`, one placeholder: governing law)
 - [ ] Real contact details, checked by sending a test email to the address on the page
 - [ ] Checked in Safari and on a real phone, not only in a desktop Chrome window

@@ -621,3 +621,49 @@ a:focus-visible {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------ Documents
+
+   The privacy policy and the terms. Same tokens, no motion, one column
+   held to a readable measure.
+   ------------------------------------------------------------------ */
+
+.doc {
+  max-width: 44rem;
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.doc__back {
+  margin-bottom: var(--space-6);
+}
+
+.doc__title {
+  font-size: var(--type-section);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.doc__meta {
+  margin-top: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--green-dim);
+}
+
+.doc__prose {
+  margin-top: var(--space-5);
+}
+
+.doc__prose h2 {
+  margin-top: var(--space-6);
+  font-size: var(--type-title);
+  font-weight: 700;
+}
+
+.doc__prose p {
+  margin-top: var(--space-3);
+  overflow-wrap: break-word;
+}
+
+.doc__prose h2 + p {
+  margin-top: var(--space-3);
+}
