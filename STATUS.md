@@ -39,7 +39,7 @@ None recorded.
 
 ## Blocked on the owner
 
-These cannot be invented, and the site should not launch without them.
+These cannot be invented, and the site should not launch without them. The full form is in `CONTENT.md`.
 
 - Three real projects: what each does, who it was for, what Abdullah built, the outcome, the tech used, and a link if it is live.
 - A screenshot for each project.
