@@ -51,3 +51,15 @@ The page says "Four years building for the web". It does not claim four years of
 Vivid Ads and Open Paws are named on the site. The USD 28,000 figure for Vivid Ads may be published.
 
 *Why:* the owner confirmed both are fine. DHA remains describable but not showable, and the former Bubble client project is never named or shown.
+
+## D9 No analytics, ever — default, 15 Dec 2026
+
+The site carries no analytics, no advertising and no tracking pixel, and sets no cookie of its own.
+
+*Why:* it makes the privacy policy short and true, and removes the need for a consent banner. The only third party the visitor's browser touches is Google Fonts. Revisit only if Abdullah actually wants visitor numbers, and prefer a host's own server-side counts over a script on the page.
+
+## D10 Legal pages drafted in-house — default, 15 Dec 2026
+
+`privacy.html` and `terms.html` are drafted by the PM, not by a lawyer.
+
+*Why:* a site that invites enquiries needs both, and no page at all is worse than a plain honest one. Abdullah is responsible for what is published under his name and should read both before launch. Two placeholders remain by design: the host, and the governing law.
