@@ -1,0 +1,86 @@
+:root {
+  --crt-black: #050705;
+  --phosphor: #4AF626;
+  --bone: #E8E4D8;
+  --bone-dim: #A8AB9E;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+}
+
+body { padding: 0; }
+
+.card {
+  width: 1200px;
+  height: 630px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  padding: 72px 80px;
+  background: var(--crt-black);
+  color: var(--bone);
+  font-family: "Archivo", Arial, sans-serif;
+}
+
+.avail {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 22px;
+  color: var(--bone-dim);
+}
+
+.name {
+  font-size: 132px;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin-left: -0.035em;
+}
+
+.name span { display: block; }
+
+.claim {
+  margin-top: 16px;
+  padding-top: 32px;
+  border-top: 4px solid var(--phosphor);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.detail {
+  max-width: 44ch;
+  font-size: 26px;
+  line-height: 1.45;
+  color: var(--bone-dim);
+}
+
+/* The browser pane captures at most 800px wide, so the card is laid out at
+   its true 1200 by 630 and then scaled to fit. Chromium rasterises after the
+   transform, so the type stays sharp rather than being downsampled. Delete
+   this block to capture at full size in a wider window. */
+@media (max-width: 1199px) {
+  html, body {
+    width: 800px;
+    height: 420px;
+    overflow: hidden;
+  }
+
+  .card {
+    transform: scale(0.66667);
+    transform-origin: top left;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
