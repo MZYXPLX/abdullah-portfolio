@@ -463,3 +463,161 @@ a:focus-visible {
   padding-block: var(--space-5);
   border-top: 1px solid var(--green-dim);
 }
+
+/* ------------------------------------------------------------------ Motion
+
+   Two kinds, and they work differently on purpose.
+
+   1. The entry sequence is pure CSS. It needs no JavaScript, so there is
+      nothing to flash and nothing to go wrong.
+   2. The scroll reveals hide things, so they only apply once `main.js` has
+      added `.has-reveals` to the root. With JavaScript off, nothing hides.
+
+   Both are switched off entirely at the bottom of this file under
+   prefers-reduced-motion.
+   ------------------------------------------------------------------ */
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A terminal drawing itself: the rule under the wordmark wipes across
+   rather than fading in. */
+@keyframes draw-rule {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* The sequence finishes inside 900ms, counting the longest delay.
+   Order: wordmark, rule, opening line, then availability and email. */
+.wordmark {
+  animation: enter-up 420ms ease-out 40ms both;
+}
+
+.opening {
+  /* The border is animated separately, so it starts hidden here. The
+     pseudo-element that draws it is positioned against this box. */
+  position: relative;
+  border-top-color: transparent;
+  animation: enter-up 420ms ease-out 300ms both;
+}
+
+.opening::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto 0;
+  height: 2px;
+  background: var(--phosphor);
+  transform-origin: left center;
+  animation: draw-rule 380ms ease-out 240ms both;
+}
+
+.hero__availability,
+.hero__email {
+  animation: enter-up 420ms ease-out 460ms both;
+}
+
+/* ------------------------------------------------------------------
+   Scroll reveals. One effect, used everywhere, once per element.
+   ------------------------------------------------------------------ */
+
+.has-reveals [data-reveal] {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+.has-reveals [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  transition: opacity 460ms ease-out, transform 460ms ease-out;
+}
+
+/* ------------------------------------------------------------------
+   Card hover and focus. A card is not a link, so it is not clickable.
+   The hairline is the only thing that changes, and no text moves.
+   focus-within covers the keyboard: tabbing to a link inside a card
+   lights the same hairline a mouse would.
+   ------------------------------------------------------------------ */
+
+.card {
+  transition: border-color 200ms ease-out;
+}
+
+.work__item:hover .card,
+.card:focus-within {
+  border-color: var(--phosphor);
+}
+
+/* ------------------------------------------------------------------
+   Short viewports. On a phone held sideways, 100svh of hero pushed the
+   email address off the screen. Below 540px of height the hero stops
+   filling the screen and sets its own height instead.
+   ------------------------------------------------------------------ */
+
+@media (max-height: 540px) {
+  /* The type scale is sized by width, which is no help when the screen is
+     short and wide. These caps are height-led. */
+  :root {
+    --type-wordmark: clamp(2.25rem, 7.6vw, 3.75rem);
+    --type-claim: clamp(1.375rem, 0.9rem + 1.1vw, 1.75rem);
+    --type-lead: 1rem;
+  }
+
+  .hero {
+    min-height: 0;
+    gap: var(--space-4);
+    padding-block: var(--space-3) var(--space-4);
+  }
+
+  .opening {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+  }
+
+  .hero__email a {
+    padding-block: var(--space-1);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion. A genuine branch: every animation and transition is
+   removed, the page arrives in its final state, and nothing is hidden
+   waiting to be revealed.
+   ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark,
+  .opening,
+  .opening::before,
+  .hero__availability,
+  .hero__email {
+    animation: none;
+  }
+
+  .opening {
+    border-top-color: var(--phosphor);
+  }
+
+  /* The pseudo-element rule would otherwise double the border. */
+  .opening::before {
+    display: none;
+  }
+
+  .has-reveals [data-reveal],
+  .has-reveals [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card {
+    transition: none;
+  }
+}
