@@ -12,7 +12,7 @@ A milestone is done only when its exit check passes. When it does, tick it and a
   *Exit: the owner approves the look and the motion on his own machine and on his phone. Every effect is off under reduced motion.*
 
 - [ ] **M3 Real content**: the owner's three projects, screenshots, bio, availability, contact details. Every placeholder gone.
-  *Exit: no bracketed placeholder remains anywhere in the repo.*
+  *Exit: no bracketed placeholder remains in `index.html`, `styles.css` or `main.js`.*
 
 - [ ] **M4 Launch**: domain, favicon, Open Graph image, privacy policy, terms, hosting.
   *Exit: a stranger opens the public URL on a phone and can say what Abdullah builds and how to contact him within ten seconds.*

@@ -8,6 +8,13 @@ Marked **blocking** means the site cannot launch without it. Marked **needed to 
 
 > Filled from Abdullah's records. Lines marked **TO FILL** still need his answer. Lines marked **CONFIRM** are drafts or best guesses he should check before they go on the site.
 
+
+> **Settled on 14 December 2026, so ignore the older prompts below where they conflict.**
+> - Opening line: "I build the systems a business runs on. AI-first, end to end, for founders and small teams who need one person to own the whole thing." (D6). The working line in section 1 is superseded.
+> - Experience: the site says "Four years building for the web" (D7).
+> - Vivid Ads and Open Paws may be named, and the USD 28,000 figure may be published, worded as "the client reports" (D8). Showing their screens is a separate permission and still open.
+> - CRT-88 is retired and its repository is private (D4). Section 9 is closed.
+> - GitHub handle MZYXPLX and current availability are in use on the page as written.
 ---
 
 ## 1. Identity

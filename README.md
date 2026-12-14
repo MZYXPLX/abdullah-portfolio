@@ -1,6 +1,6 @@
 # abdullah-portfolio
 
-Personal site for Abdullah, freelance full-stack web developer.
+Personal site for Abdullah Fawad, freelance developer in Lahore. He builds AI-first systems end to end: database, API, automation and interface.
 
 Static site: plain HTML, CSS and JavaScript. No framework, no build step. Open `index.html` to run it.
 
@@ -18,4 +18,4 @@ A fresh session should be able to pick this project up from these files alone.
 
 ## Related
 
-The CRT-88 terminal portfolio is a separate project at https://github.com/MZYXPLX/portfolio
+The CRT-88 terminal portfolio was retired on 14 December 2026. Its repository is now private. Nothing on this site links to it. See decision D4.
