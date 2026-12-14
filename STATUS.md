@@ -6,7 +6,7 @@ Keep this page short and true. Only the PM edits it; workers log their work in `
 
 ## Where we are
 
-- **Phase:** setup. Repo created, no site code yet.
+- **Phase:** setup finishing. Content form filled in by the owner. No site code yet.
 - **Current milestone:** M0 Setup, in progress. Next: M1 Page and type system.
 - **Scope:** one static marketing site whose job is to turn a visiting client into an enquiry. Details in `CLAUDE.md`.
 
@@ -14,19 +14,19 @@ Keep this page short and true. Only the PM edits it; workers log their work in `
 
 | Task | Branch | Prompt issued | State |
 |---|---|---|---|
-| Repo scaffold and records | `main` | 14 Dec 2026 | in review |
+| Repo scaffold and records | `main` | 14 Dec 2026 | accepted |
+| Collect owner content | `main` | 14 Dec 2026 | in review |
 
 States: prompted, in review, accepted, rejected.
 
 ## Done
 
-Nothing yet.
+- 14 Dec 2026: repo created, brief and records written, content form filled in from the owner's records.
 
 ## Next
 
-1. Owner decides what happens to the CRT-88 site at github.com/MZYXPLX/portfolio. See the open decision in `DECISIONS.md`.
-2. Owner supplies real project content. See "Blocked on the owner".
-3. Start M1 on branch `m1-page-and-type`.
+1. Owner answers the open questions listed below.
+2. Start M1 on branch `m1-page-and-type`.
 
 ## Known issues
 
@@ -34,15 +34,16 @@ None recorded.
 
 ## Risks
 
-- **No real work to show.** This design lives on project screenshots. Three placeholder entries and no images will be the weakest part of the page, and execution cannot fix it. This is the single biggest risk to the site doing its job.
-- **Placeholders reaching production.** The previous site still carries bracketed placeholder contact details. Launch checks must fail if any remain.
+- **Client permission.** Two of the three projects are client work for named organisations (an Australian signage printer and a US nonprofit). Naming them, showing their screens and publishing the revenue figure all need the clients' agreement. Without it the work grid loses its strongest proof.
+- **No screenshots yet.** This design leans on project images. Project 1 has no interface of its own, so its card needs a different treatment.
+- **Placeholders reaching production.** Launch checks must fail if any bracketed placeholder remains.
 
 ## Blocked on the owner
 
-These cannot be invented, and the site should not launch without them. The full form is in `CONTENT.md`.
+The full form is in `CONTENT.md`. Lines marked **TO FILL** still need an answer; lines marked **CONFIRM** are drafts awaiting a check. The ones that matter most:
 
-- Three real projects: what each does, who it was for, what Abdullah built, the outcome, the tech used, and a link if it is live.
-- A screenshot for each project.
-- Real email address, GitHub handle and LinkedIn handle.
-- City and country.
-- Current availability, as a month.
+- Permission from Vivid Ads and Open Paws to be named, shown and quoted.
+- One screenshot per project, in `assets/work/`.
+- Approval of the positioning line and the experience wording.
+- Domain, host and legal pages, before launch.
+- Project 2: which parts he built, the tech used, and whether it can be linked.
