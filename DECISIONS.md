@@ -20,14 +20,34 @@ Plain HTML, CSS and JavaScript in three files, no build step.
 
 *Why:* nothing on the page needs a server or a framework. Revisit if a contact form or writing section is added.
 
-## D4 Fate of the CRT-88 site — open
+## D4 Fate of the CRT-88 site — confirmed, 14 Dec 2026
 
-The site at github.com/MZYXPLX/portfolio is untouched and still published.
+Retired. The repository at github.com/MZYXPLX/portfolio is made private. The code is kept, not deleted, and nothing on this site links to it.
 
-The PM recommends keeping it as a hidden easter egg linked quietly from this site, so the memorable thing survives without every client having to play a game to find an email address. The owner has not decided. Nothing in this repo depends on the answer yet.
+*Why:* the owner chose one site with one message. The terminal site is memorable but makes a client work to reach an email address.
 
 ## D5 Contact method — default
 
 A plain email link, no form.
 
 *Why:* a form needs a third-party service and adds a failure mode. Revisit if the owner wants one.
+
+## D6 Opening line — confirmed, 14 Dec 2026
+
+> I build the systems a business runs on.
+>
+> AI-first, end to end, for founders and small teams who need one person to own the whole thing.
+
+*Why:* the owner rejected "web apps" as too narrow for what he builds. The claim is wide, so the work grid has to carry it. The three shipped projects do.
+
+## D7 Experience wording — confirmed, 14 Dec 2026
+
+The page says "Four years building for the web". It does not claim four years of professional employment.
+
+*Why:* the owner chose to state four years. React work goes back four years; paid professional work goes back to April 2024. This wording is true of the former and does not misstate the latter, which matters because any client who checks LinkedIn sees both.
+
+## D8 Clients may be named — confirmed, 14 Dec 2026
+
+Vivid Ads and Open Paws are named on the site. The USD 28,000 figure for Vivid Ads may be published.
+
+*Why:* the owner confirmed both are fine. DHA remains describable but not showable, and the former Bubble client project is never named or shown.
